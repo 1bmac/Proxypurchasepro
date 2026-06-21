@@ -1,0 +1,1114 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProxyPurchasePro - Your China Sourcing Partner</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    :root {
+        --navy: #0A1F44;
+        --teal: #00BFA6;
+        --teal-dark: #009688;
+        --white: #FFFFFF;
+        --gray-50: #F9FAFB;
+        --gray-800: #1F2937;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--gray-800);
+        background: var(--white);
+        overflow-x: hidden;
+    }
+    
+    .text-16 {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .gradient-bg {
+        background: linear-gradient(135deg, #0A1F44 0%, #0D2B5E 50%, #00BFA6 100%);
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #00BFA6 0%, #00D9BD 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(10, 31, 68, 0.15);
+    }
+    
+    .btn-primary {
+        background: var(--teal);
+        color: var(--white);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 14px rgba(0, 191, 166, 0.3);
+    }
+    
+    .btn-primary:hover {
+        background: var(--teal-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 191, 166, 0.4);
+    }
+    
+    .btn-secondary {
+        background: var(--white);
+        color: var(--navy);
+        border: 2px solid var(--navy);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: var(--navy);
+        color: var(--white);
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .whatsapp-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1000;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    
+    .chat-bot {
+        position: fixed;
+        bottom: 100px;
+        right: 24px;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-window {
+        display: none;
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: calc(100vw - 48px);
+        max-width: 380px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+    
+    .chat-window.active {
+        display: block;
+        animation: fadeInUp 0.3s ease-out;
+    }
+    
+    .chat-messages {
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 16px;
+    }
+    
+    .message {
+        margin-bottom: 12px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    
+    .message.bot {
+        background: var(--gray-50);
+        color: var(--gray-800);
+    }
+    
+    .message.user {
+        background: var(--teal);
+        color: white;
+        margin-left: auto;
+        max-width: 80%;
+    }
+    
+    .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--teal);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+        width: 100%;
+    }
+    
+    .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .mobile-menu.active {
+        max-height: 500px;
+    }
+    
+    .product-badge {
+        background: linear-gradient(135deg, #00BFA6 0%, #00D9BD 100%);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    @media (max-width: 768px) {
+        .chat-window {
+            width: calc(100vw - 32px);
+            right: -8px;
+        }
+    }
+</style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-2{margin-right:0.5rem}.mt-8{margin-top:2rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-3{margin-bottom:0.75rem}.mt-2{margin-top:0.5rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mb-1{margin-bottom:0.25rem}.mt-0\.5{margin-top:0.125rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-20{height:5rem}.h-16{height:4rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-8{height:2rem}.w-12{width:3rem}.w-full{width:100%}.w-16{width:4rem}.w-10{width:2.5rem}.w-20{width:5rem}.w-14{width:3.5rem}.w-8{width:2rem}.max-w-7xl{max-width:80rem}.max-w-3xl{max-width:48rem}.max-w-2xl{max-width:42rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-6{gap:1.5rem}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.break-words{overflow-wrap:break-word}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-2xl{border-radius:1rem}.rounded-xl{border-radius:0.75rem}.border-2{border-width:2px}.border{border-width:1px}.border-t{border-top-width:1px}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-teal-50{--tw-gradient-from:#f0fdfa var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 253 250 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gray-50{--tw-gradient-from:#f9fafb var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 250 251 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-500{--tw-gradient-from:#14b8a6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(20 184 166 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-cyan-50{--tw-gradient-to:#ecfeff var(--tw-gradient-to-position)}.to-teal-50{--tw-gradient-to:#f0fdfa var(--tw-gradient-to-position)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.to-cyan-500{--tw-gradient-to:#06b6d4 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-8{padding:2rem}.p-6{padding:1.5rem}.p-4{padding:1rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-12{padding-top:3rem;padding-bottom:3rem}.pb-4{padding-bottom:1rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-600:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:text-teal-400:hover{--tw-text-opacity:1;color:rgb(45 212 191 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-12{padding:3rem}.md\:py-24{padding-top:6rem;padding-bottom:6rem}.md\:text-left{text-align:left}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body>
+
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-lg gradient-bg flex items-center justify-center">
+                    <i class="fas fa-globe text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold" style="color: var(--navy);">ProxyPurchasePro</h1>
+                    <p class="text-xs text-gray-600">Your China Sourcing Partner</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#home" class="nav-link text-16 font-medium" style="color: var(--navy);">Home</a>
+                <a href="#about" class="nav-link text-16 font-medium" style="color: var(--navy);">About</a>
+                <a href="#products" class="nav-link text-16 font-medium" style="color: var(--navy);">Products</a>
+                <a href="#shipping" class="nav-link text-16 font-medium" style="color: var(--navy);">Shipping</a>
+                <a href="#payment" class="nav-link text-16 font-medium" style="color: var(--navy);">Payment</a>
+                <a href="#contact" class="nav-link text-16 font-medium" style="color: var(--navy);">Contact</a>
+            </div>
+            
+            <a href="https://wa.me/263789570379" target="_blank" class="hidden lg:block">
+                <button class="btn-primary px-6 py-3 rounded-lg font-semibold text-16 flex items-center gap-2">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span>WhatsApp Us</span>
+                </button>
+            </a>
+            
+            <button id="mobile-menu-btn" class="lg:hidden p-2" style="color: var(--navy);">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="mobile-menu lg:hidden pb-4">
+            <div class="flex flex-col gap-4 pt-4">
+                <a href="#home" class="text-16 font-medium py-2" style="color: var(--navy);">Home</a>
+                <a href="#about" class="text-16 font-medium py-2" style="color: var(--navy);">About</a>
+                <a href="#products" class="text-16 font-medium py-2" style="color: var(--navy);">Products</a>
+                <a href="#shipping" class="text-16 font-medium py-2" style="color: var(--navy);">Shipping</a>
+                <a href="#payment" class="text-16 font-medium py-2" style="color: var(--navy);">Payment</a>
+                <a href="#contact" class="text-16 font-medium py-2" style="color: var(--navy);">Contact</a>
+                <a href="https://wa.me/263789570379" target="_blank">
+                    <button class="btn-primary w-full px-6 py-3 rounded-lg font-semibold text-16 flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        <span>WhatsApp Us</span>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="gradient-bg text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in-up">
+                <div class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-6">
+                    <span class="text-16 font-semibold"><i class="fas fa-check-circle mr-2"></i>5+ Years China Experience</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    Source Direct from <span class="gradient-text">Chinese Factories</span>
+                </h2>
+                <p class="text-16 md:text-lg mb-8 text-gray-200 leading-relaxed">
+                    We handle everything from product sourcing to doorstep delivery in Zimbabwe. Professional wholesale procurement with DDP service – you pay one price, we handle the rest.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/263789570379?text=Hi%20ProxyPurchasePro%2C%20I%20want%20to%20get%20a%20quote" target="_blank">
+                        <button class="btn-primary px-8 py-4 rounded-lg font-semibold text-16 w-full sm:w-auto flex items-center justify-center gap-2">
+                            <i class="fas fa-comment-dots"></i>
+                            Get Free Quote
+                        </button>
+                    </a>
+                    <a href="#products">
+                        <button class="bg-white/10 backdrop-blur-sm hover:bg-white/20 px-8 py-4 rounded-lg font-semibold text-16 w-full sm:w-auto transition-all flex items-center justify-center gap-2 border-2 border-white/30">
+                            <i class="fas fa-box"></i>
+                            View Products
+                        </button>
+                    </a>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-6">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-2xl" style="color: var(--teal);"></i>
+                        <span class="text-16 font-medium">Secure DDP</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-certificate text-2xl" style="color: var(--teal);"></i>
+                        <span class="text-16 font-medium">Factory Direct</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-truck text-2xl" style="color: var(--teal);"></i>
+                        <span class="text-16 font-medium">Door Delivery</span>
+                    </div>
+                </div>
+            <div class="hidden md:block">
+                <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-search text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">1. Share Your Product</h3>
+                                <p class="text-16 text-gray-200">Send us a photo or link of what you need</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-file-invoice-dollar text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">2. Get Quote in 1 Business Day</h3>
+                                <p class="text-16 text-gray-200">We source best prices direct from factories</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold mb-2">3. We Handle Everything</h3>
+                                <p class="text-16 text-gray-200">Quality check, shipping, customs &amp; delivery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></section>
+
+<!-- About Section -->
+<section id="about" class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="product-badge mb-4 inline-block">ABOUT US</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: var(--navy);">Your Trusted China Sourcing Partner</h2>
+            <p class="text-16 md:text-lg text-gray-600 max-w-3xl mx-auto">
+                With over 5 years of experience in China, we bridge the gap between Zimbabwean businesses and premium Chinese manufacturers.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl p-8 card-hover shadow-lg" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-lg gradient-bg flex items-center justify-center mb-6">
+                    <i class="fas fa-industry text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4" style="color: var(--navy);">Factory Direct</h3>
+                <p class="text-16 text-gray-600 leading-relaxed">
+                    We source direct from Chinese factories, cutting out middlemen to give you the best wholesale prices. Quality guaranteed with factory-direct note on all orders.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-8 card-hover shadow-lg" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-lg gradient-bg flex items-center justify-center mb-6">
+                    <i class="fas fa-globe-africa text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4" style="color: var(--navy);">DDP Zimbabwe</h3>
+                <p class="text-16 text-gray-600 leading-relaxed">
+                    Delivered Duty Paid service means you pay one all-inclusive price. We handle sea shipping, customs clearance, and final delivery to your door in Zimbabwe.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-8 card-hover shadow-lg" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-lg gradient-bg flex items-center justify-center mb-6">
+                    <i class="fas fa-user-tie text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4" style="color: var(--navy);">Expert Team</h3>
+                <p class="text-16 text-gray-600 leading-relaxed">
+                    Our team in China and Zimbabwe ensures seamless communication, quality control, and reliable service. Office in Waterfalls Prospect, open 8am-9pm daily.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="product-badge mb-4 inline-block">PRODUCT CATEGORIES</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: var(--navy);">We Source Any Product</h2>
+            <p class="text-16 md:text-lg text-gray-600 max-w-3xl mx-auto">
+                From clothing to construction materials, if it's made in China, we can source it for you at wholesale prices.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Standard Products -->
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-tshirt text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Clothing &amp; Apparel</h3>
+                <p class="text-16 text-gray-600">Fashion, workwear, sportswear, children's clothing</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-couch text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Furniture &amp; Home</h3>
+                <p class="text-16 text-gray-600">Home decor, furniture, bedding, curtains</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-mobile-alt text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Electronics</h3>
+                <p class="text-16 text-gray-600">Phones, accessories, gadgets, appliances</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-car text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Auto Parts</h3>
+                <p class="text-16 text-gray-600">Car accessories, spare parts, tools</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-shoe-prints text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Footwear</h3>
+                <p class="text-16 text-gray-600">Shoes, sandals, boots, sneakers</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 card-hover" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background: rgba(0, 191, 166, 0.1);">
+                    <i class="fas fa-tools text-2xl" style="color: var(--teal);"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Hardware &amp; Tools</h3>
+                <p class="text-16 text-gray-600">Construction, plumbing, electrical supplies</p>
+            </div>
+            
+            <!-- New Categories -->
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-female text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Underwear</h3>
+                <p class="text-16 text-gray-600 mb-3">Premium quality underwear for men, women &amp; kids</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-cut text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Human Hair Wigs</h3>
+                <p class="text-16 text-gray-600 mb-3">100% human hair, various styles &amp; lengths</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-campground text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Event Tents</h3>
+                <p class="text-16 text-gray-600 mb-3">Wedding tents, party tents, marquees</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-th-large text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Tiles</h3>
+                <p class="text-16 text-gray-600 mb-3">Floor tiles, wall tiles, mosaics, porcelain</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-scroll text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Wallpapers</h3>
+                <p class="text-16 text-gray-600 mb-3">Modern designs, 3D wallpapers, murals</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-utensils text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Utensils</h3>
+                <p class="text-16 text-gray-600 mb-3">Kitchenware, cutlery, cookware, dinner sets</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 card-hover border-2 border-teal-200" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background: rgba(0, 191, 166, 0.2);">
+                        <i class="fas fa-laptop text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <span class="product-badge text-xs">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Technology</h3>
+                <p class="text-16 text-gray-600 mb-3">Laptops, tablets, smart devices, accessories</p>
+                <p class="text-sm text-gray-500 italic">Photo coming soon – sourced direct from Chinese factories</p>
+                <p class="text-sm font-semibold mt-2" style="color: var(--teal);">Factory photos and videos available on WhatsApp request.</p>
+            </div>
+        </div>
+        
+        <div class="mt-12 bg-gradient-to-r from-navy-50 to-teal-50 rounded-2xl p-8 md:p-12" style="background: linear-gradient(135deg, rgba(10, 31, 68, 0.05) 0%, rgba(0, 191, 166, 0.05) 100%);">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-shrink-0">
+                    <div class="w-20 h-20 rounded-full gradient-bg flex items-center justify-center">
+                        <i class="fas fa-question-circle text-white text-3xl"></i>
+                    </div>
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-3" style="color: var(--navy);">Can't Find Your Product?</h3>
+                    <p class="text-16 md:text-lg text-gray-700 mb-4">
+                        No problem! We source any product from China. Just send us a photo, link, or description and we'll get you a competitive quote.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-lg shadow-sm">
+                        <i class="fas fa-clock" style="color: var(--teal);"></i>
+                        <span class="text-16 font-semibold" style="color: var(--navy);">Quote turnaround: 1 business day for all product enquiries.</span>
+                    </div>
+                </div>
+                <div class="flex-shrink-0">
+                    <a href="https://wa.me/263789570379?text=Hi%2C%20I%20need%20help%20sourcing%20a%20product" target="_blank">
+                        <button class="btn-primary px-8 py-4 rounded-lg font-semibold text-16 flex items-center gap-2">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            Ask on WhatsApp
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shipping Section -->
+<section id="shipping" class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="product-badge mb-4 inline-block">SHIPPING &amp; DELIVERY</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: var(--navy);">DDP Service to Zimbabwe</h2>
+            <p class="text-16 md:text-lg text-gray-600 max-w-3xl mx-auto">
+                We handle everything from China to your doorstep. One price covers it all.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white rounded-xl p-6 text-center card-hover shadow-md" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-ship text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Sea Shipping</h3>
+                <p class="text-16 text-gray-600">Cost-effective bulk shipping from China ports</p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 text-center card-hover shadow-md" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-file-contract text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Customs Clearance</h3>
+                <p class="text-16 text-gray-600">We handle all paperwork &amp; duties</p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 text-center card-hover shadow-md" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-search-dollar text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Quality Check</h3>
+                <p class="text-16 text-gray-600">Pre-shipment inspection included</p>
+            </div>
+            
+            <div class="bg-white rounded-xl p-6 text-center card-hover shadow-md" style="opacity: 0; transform: translateY(20px); transition: 0.6s ease-out;">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-truck-loading text-white text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2" style="color: var(--navy);">Door Delivery</h3>
+                <p class="text-16 text-gray-600">Direct to your location in Zimbabwe</p>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 md:p-12 shadow-xl">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-bold mb-6" style="color: var(--navy);">What is DDP?</h3>
+                    <p class="text-16 text-gray-700 mb-6 leading-relaxed">
+                        Delivered Duty Paid (DDP) means we take full responsibility for your shipment from the Chinese factory to your doorstep in Zimbabwe. You pay one all-inclusive price with no hidden fees.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <span class="text-16 text-gray-700">Product cost + sea freight + customs + delivery</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <span class="text-16 text-gray-700">No surprise charges or hidden fees</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <span class="text-16 text-gray-700">Factory-direct note on all shipments</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <span class="text-16 text-gray-700">Tracking updates throughout journey</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-clock mt-1 text-xl" style="color: var(--teal);"></i>
+                            <span class="text-16 font-semibold text-gray-700">Quote turnaround: 1 business day for all product enquiries.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-br from-gray-50 to-white rounded-xl p-8 border-2 border-gray-100">
+                    <h4 class="text-xl font-bold mb-6" style="color: var(--navy);">Typical Timeline</h4>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: var(--teal);">1</div>
+                            <div>
+                                <p class="text-16 font-semibold" style="color: var(--navy);">Order &amp; Payment</p>
+                                <p class="text-16 text-gray-600">1-2 days</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: var(--teal);">2</div>
+                            <div>
+                                <p class="text-16 font-semibold" style="color: var(--navy);">Production &amp; QC</p>
+                                <p class="text-16 text-gray-600">7-15 days</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: var(--teal);">3</div>
+                            <div>
+                                <p class="text-16 font-semibold" style="color: var(--navy);">Sea Shipping</p>
+                                <p class="text-16 text-gray-600">30-45 days</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: var(--teal);">4</div>
+                            <div>
+                                <p class="text-16 font-semibold" style="color: var(--navy);">Customs &amp; Delivery</p>
+                                <p class="text-16 text-gray-600">5-7 days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Methods Section -->
+<section id="payment" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="product-badge mb-4 inline-block">PAYMENT METHODS</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: var(--navy);">Flexible Payment Options</h2>
+            <p class="text-16 md:text-lg text-gray-600 max-w-3xl mx-auto">
+                We make payments easy and secure for all our customers across Zimbabwe.
+            </p>
+        </div>
+        
+        <div class="bg-gradient-to-br from-navy-50 to-teal-50 rounded-2xl p-8 md:p-12 mb-8" style="background: linear-gradient(135deg, rgba(10, 31, 68, 0.05) 0%, rgba(0, 191, 166, 0.05) 100%);">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--navy);">Recommended Payment Methods:</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white rounded-lg p-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-university text-white text-xl"></i>
+                            </div>
+                            <span class="text-16 font-semibold" style="color: var(--navy);">Bank Transfer</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-lg p-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-money-bill-wave text-white text-xl"></i>
+                            </div>
+                            <span class="text-16 font-semibold" style="color: var(--navy);">Cash Deposit</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-lg p-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-mobile-alt text-white text-xl"></i>
+                            </div>
+                            <span class="text-16 font-semibold" style="color: var(--navy);">Ecocash</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-lg p-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-dollar-sign text-white text-xl"></i>
+                            </div>
+                            <span class="text-16 font-semibold" style="color: var(--navy);">USD Cash</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-8 shadow-lg">
+                    <h3 class="text-xl font-bold mb-6" style="color: var(--navy);">Payment Terms</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1" style="color: var(--navy);">50% Deposit</p>
+                                <p class="text-16 text-gray-600">Required to start sourcing your products</p>
+                            </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle mt-1 text-xl" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1" style="color: var(--navy);">Balance Before Shipping</p>
+                                <p class="text-16 text-gray-600">Remaining 50% paid before goods ship from China</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-receipt mt-1 text-xl" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1" style="color: var(--navy);">Official Receipt</p>
+                                <p class="text-16 text-gray-600">All payments confirmed with official receipt</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-handshake mt-1 text-xl" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1" style="color: var(--navy);">We are Flexible</p>
+                                <p class="text-16 text-gray-600">Payment methods can be discussed based on your order and location</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gradient-to-r from-teal-500 to-cyan-500 rounded-2xl p-8 text-white text-center">
+            <i class="fas fa-shield-alt text-4xl mb-4"></i>
+            <h3 class="text-2xl font-bold mb-3">Secure &amp; Transparent</h3>
+            <p class="text-16 md:text-lg max-w-2xl mx-auto">
+                Your payment security is our priority. We provide official receipts for every transaction and maintain full transparency throughout the sourcing process.
+            </p>
+        </div>
+    </div>
+</div></section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 md:py-24 gradient-bg text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-4">
+                <span class="text-16 font-semibold">GET IN TOUCH</span>
+            </span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Ready to Start Sourcing?</h2>
+            <p class="text-16 md:text-lg text-gray-200 max-w-3xl mx-auto">
+                Contact us today for a free quote. Our team is ready to help you source quality products direct from Chinese factories.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <a href="tel:0789570379" class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all text-center">
+                <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-phone text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Phone</h3>
+                <p class="text-16">0789570379</p>
+            </a>
+            
+            <a href="https://wa.me/263789570379" target="_blank" class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all text-center">
+                <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">WhatsApp</h3>
+                <p class="text-16">0789570379</p>
+            </a>
+            
+            <a href="mailto:viedivovo171@gmail.com" class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all text-center">
+                <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Email</h3>
+                <p class="text-16 break-words">viedivovo171@gmail.com</p>
+            </a>
+            
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-clock text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Hours</h3>
+                <p class="text-16">8am - 9pm Daily</p>
+            </div>
+        </div>
+        
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Office Location</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-2xl mt-1" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1">Waterfalls Prospect</p>
+                                <p class="text-16 text-gray-200">Harare, Zimbabwe</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-envelope text-2xl mt-1" style="color: var(--teal);"></i>
+                            <div>
+                                <p class="text-16 font-semibold mb-1">Secondary Email</p>
+                                <p class="text-16 text-gray-200 break-words">assipation@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Why Choose Us?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-xl mt-0.5" style="color: var(--teal);"></i>
+                            <span class="text-16">5+ years China sourcing experience</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-xl mt-0.5" style="color: var(--teal);"></i>
+                            <span class="text-16">Factory-direct pricing with quality guarantee</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-xl mt-0.5" style="color: var(--teal);"></i>
+                            <span class="text-16">Full DDP service to your doorstep</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-xl mt-0.5" style="color: var(--teal);"></i>
+                            <span class="text-16">Dedicated team in China &amp; Zimbabwe</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-xl mt-0.5" style="color: var(--teal);"></i>
+                            <span class="text-16">Quote turnaround: 1 business day</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center">
+                        <i class="fas fa-globe text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">ProxyPurchasePro</h3>
+                </div>
+                <p class="text-16 text-gray-400 mb-4">
+                    Your trusted partner for sourcing quality products direct from Chinese factories to Zimbabwe.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://wa.me/263789570379" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-teal-600 transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:viedivovo171@gmail.com" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-teal-600 transition-all">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:0789570379" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-teal-600 transition-all">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-16 hover:text-teal-400 transition-all">Home</a></li>
+                    <li><a href="#about" class="text-16 hover:text-teal-400 transition-all">About Us</a></li>
+                    <li><a href="#products" class="text-16 hover:text-teal-400 transition-all">Products</a></li>
+                    <li><a href="#shipping" class="text-16 hover:text-teal-400 transition-all">Shipping</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Services</h4>
+                <ul class="space-y-2">
+                    <li><a href="#products" class="text-16 hover:text-teal-400 transition-all">Product Sourcing</a></li>
+                    <li><a href="#shipping" class="text-16 hover:text-teal-400 transition-all">DDP Shipping</a></li>
+                    <li><a href="#payment" class="text-16 hover:text-teal-400 transition-all">Payment Options</a></li>
+                    <li><a href="#shipping" class="text-16 hover:text-teal-400 transition-all">Quality Control</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Contact Info</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-map-marker-alt mt-1" style="color: var(--teal);"></i>
+                        <span class="text-16">Waterfalls Prospect, Harare</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-phone mt-1" style="color: var(--teal);"></i>
+                        <span class="text-16">0789570379</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-clock mt-1" style="color: var(--teal);"></i>
+                        <span class="text-16">8am - 9pm Daily</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p class="text-16 text-gray-400">
+                © 2024 ProxyPurchasePro. All rights reserved. | Factory-Direct Sourcing from China to Zimbabwe
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/263789570379?text=Hi%20ProxyPurchasePro%2C%20I%20need%20help%20with%20sourcing" target="_blank" class="whatsapp-float">
+    <div class="w-16 h-16 rounded-full flex items-center justify-center shadow-2xl" style="background: #25D366;">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </div>
+</a>
+
+<!-- Chat Bot -->
+<div class="chat-bot">
+    <div id="chat-window" class="chat-window">
+        <div class="gradient-bg text-white p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-16">ProxyPurchase Bot</h4>
+                    <p class="text-xs text-gray-200">Always online</p>
+                </div>
+            </div>
+            <button id="close-chat" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">
+                👋 Hi! Welcome to ProxyPurchasePro. How can I help you source products from China today?
+            </div>
+        <div class="p-4 border-t border-gray-200">
+            <p class="text-xs text-gray-500 mb-3">Quick replies:</p>
+            <div class="flex flex-wrap gap-2">
+                <button class="quick-reply px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-all" data-msg="Get a quote">Get a quote</button>
+                <button class="quick-reply px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-all" data-msg="Shipping info">Shipping info</button>
+                <button class="quick-reply px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-all" data-msg="Payment Options">Payment Options</button>
+                <button class="quick-reply px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm transition-all" data-msg="Product categories">Products</button>
+            </div>
+        </div>
+    </div>
+    <button id="chat-toggle" class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center shadow-2xl text-white">
+        <i class="fas fa-comments text-2xl"></i>
+    </button>
+</div>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+    
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        });
+    });
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offset = 80;
+                const targetPosition = target.offsetTop - offset;
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Chat Bot
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const closeChat = document.getElementById('close-chat');
+    const chatMessages = document.getElementById('chat-messages');
+    
+    chatToggle.addEventListener('click', () => {
+        chatWindow.classList.toggle('active');
+    });
+    
+    closeChat.addEventListener('click', () => {
+        chatWindow.classList.remove('active');
+    });
+    
+    // Quick Reply Handler
+    document.querySelectorAll('.quick-reply').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const msg = this.getAttribute('data-msg');
+            addUserMessage(msg);
+            setTimeout(() => {
+                addBotResponse(msg);
+            }, 500);
+        });
+    });
+    
+    function addUserMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message user';
+        msgDiv.textContent = text;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function addBotResponse(query) {
+        const responses = {
+            'Get a quote': 'Great! To give you an accurate quote, please send us:\n\n1. Product photo or link\n2. Quantity needed\n3. Your location in Zimbabwe\n\nClick the WhatsApp button to share details. Quote turnaround: 1 business day for all product enquiries.',
+            'Shipping info': 'We offer DDP (Delivered Duty Paid) shipping:\n\n✓ Sea freight: 30-45 days\n✓ We handle customs clearance\n✓ Door-to-door delivery\n✓ No hidden fees\n✓ Factory-direct note included\n\nQuote turnaround: 1 business day for all product enquiries. Ready to get started?',
+            'Payment Options': 'Recommended Payment Methods:\n\n✓ Bank Transfer\n✓ Cash Deposit\n✓ Ecocash\n✓ USD Cash\n\nWe are flexible – payment methods can be discussed based on your order and location.\n\nTerms: 50% deposit required to start sourcing, balance before shipping. All payments confirmed with official receipt.',
+            'Product categories': 'We source ALL products from China including:\n\n• Clothing & Apparel\n• Furniture & Home\n• Electronics & Gadgets\n• Auto Parts\n• Underwear (NEW)\n• Human Hair Wigs (NEW)\n• Event Tents (NEW)\n• Tiles & Wallpapers (NEW)\n• Utensils & Technology (NEW)\n\nFactory photos and videos available on WhatsApp request. What product do you need?'
+        };
+        
+        const response = responses[query] || 'Thanks for your message! Our team will assist you shortly. For immediate help, please WhatsApp us at 0789570379. We\'re open 8am-9pm daily.';
+        
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message bot';
+        msgDiv.style.whiteSpace = 'pre-line';
+        msgDiv.textContent = response;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    // Animate on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.card-hover').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'all 0.6s ease-out';
+        observer.observe(el);
+    });
+</script>
+
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+
+</div></body></html>
